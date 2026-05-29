@@ -1,0 +1,30 @@
+{
+  "entities": {
+    "userProfile": {
+      "title": "User Profile",
+      "description": "User specific settings and configuration",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "riskProfile": {
+          "type": "string",
+          "enum": ["Conservative", "Aggressive"]
+        },
+        "budget": {
+          "type": "number"
+        }
+      },
+      "required": ["email", "riskProfile", "budget"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/userProfile"
+      },
+      "description": "Stores user profiles including their budget and risk preferences"
+    }
+  }
+}
